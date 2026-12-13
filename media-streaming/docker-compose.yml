@@ -50,6 +50,7 @@ services:
     volumes:
       - /mnt/user/media/Audiobooks:/audiobooks
       - /mnt/user/media/Podcasts:/podcasts
+      - /mnt/user/media/Books:/books
       - /mnt/user/appdata/media-streaming/audiobookshelf:/config
       - /mnt/user/appdata/media-streaming/audiobookshelf/metadata:/metadata
     restart: unless-stopped
