@@ -38,7 +38,8 @@ services:
       - /mnt/user/appdata/backups/backrest/cache:/cache
       - /mnt/user/appdata/backups/backrest/tmp:/tmp
       - /mnt/user/appdata/backups/backrest/rclone:/root/.config/rclone 
-      - /mnt/user/cloud/immich:/userdata/immich 
+      - /mnt/user/cloud/immich:/userdata/immich
+      - /mnt/user/backup/db:/userdata/db 
     networks:
       - external
     ports:
