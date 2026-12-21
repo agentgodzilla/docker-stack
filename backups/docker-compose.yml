@@ -40,6 +40,7 @@ services:
       - /mnt/user/appdata/backups/backrest/rclone:/root/.config/rclone 
       - /mnt/user/cloud/immich:/userdata/immich
       - /mnt/user/backup/db:/userdata/db 
+      - /mnt/user/backup/qui:/userdata/qui 
     networks:
       - external
     ports:
