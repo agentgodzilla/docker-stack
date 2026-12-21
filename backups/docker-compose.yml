@@ -24,45 +24,23 @@ services:
       - 21027:21027/udp
     restart: unless-stopped
 
-  borg:
-    image: ainullcode/borg-ui:latest
+  backrest:
+    image: ghcr.io/garethgeorge/backrest:latest
     environment:
-      - PORT=8082
-      - PUID=99
-      - PGID=100
-      - TZ=America/Chicago  
-      - LOCAL_MOUNT_POINTS=/immich
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
-      - REDIS_DB=0
+      - BACKREST_DATA=/data
+      - BACKREST_CONFIG=/config/config.json
+      - XDG_CACHE_HOME=/cache
+      - TMPDIR=/tmp
+      - TZ=America/Chicago
+    volumes:
+      - /mnt/user/appdata/backups/backrest/data:/data
+      - /mnt/user/appdata/backups/backrest/config:/config
+      - /mnt/user/appdata/backups/backrest/cache:/cache
+      - /mnt/user/appdata/backups/backrest/tmp:/tmp
+      - /mnt/user/appdata/backups/backrest/rclone:/root/.config/rclone 
+      - /mnt/user/cloud/immich:/userdata/immich 
     networks:
-      - internal
       - external
     ports:
-      - 8082:8082
-    volumes:
-      - /mnt/user/appdata/backups/borg/data:/data
-      - /mnt/user/appdata/backups/borg/cache:/home/borg/.cache/borg
-      - /etc/localtime:/etc/localtime:ro
-      - /mnt/user/cloud/immich:/immich:ro
+      - "9898:9898"
     restart: unless-stopped
-    depends_on:
-      redis:
-        condition: service_healthy
-
-  redis:
-    image: redis:7-alpine
-    command: >
-      redis-server
-      --maxmemory 2gb
-      --maxmemory-policy allkeys-lru
-      --save ""
-      --appendonly no
-    networks:
-      - internal
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 3s
-      retries: 3
