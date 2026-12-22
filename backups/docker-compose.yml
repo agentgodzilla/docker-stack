@@ -42,6 +42,7 @@ services:
       - /mnt/user/backup/db:/userdata/db 
       - /mnt/user/backup/qui:/userdata/qui 
       - /mnt/user/backup/homeassistant:/userdata/homeassistant 
+      - /mnt/user/backup/dockhand:/userdata/dockhand 
     networks:
       - external
     ports:
