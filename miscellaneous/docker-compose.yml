@@ -41,6 +41,8 @@ services:
       - GROUP_ID=100
       - UMASK=000
       - TZ=America/Chicago
+      - DISPLAY_WIDTH=3840
+      - DISPLAY_HEIGHT=2160
       - DARK_MODE=1
     volumes:
       - /mnt/user/appdata/miscellaneous/makemkv:/config
@@ -58,6 +60,8 @@ services:
       - GROUP_ID=100
       - UMASK=000
       - TZ=America/Chicago
+      - DISPLAY_WIDTH=3840
+      - DISPLAY_HEIGHT=2160
       - DARK_MODE=1
     volumes:
       - /mnt/user/media:/media
