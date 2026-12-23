@@ -36,6 +36,8 @@ services:
 
   makemkv:
     image: binhex/arch-makemkv:latest
+    profiles:
+      - manual
     environment:
       - PUID=99
       - PGID=100
@@ -51,6 +53,8 @@ services:
 
   mkvtoolnix:
     image: jlesage/mkvtoolnix:latest
+    profiles:
+      - manual
     environment:
       - USER_ID=99
       - GROUP_ID=100
