@@ -19,7 +19,7 @@ services:
       - HA_WEBHOOK
     volumes:
       - /mnt/user/cloud/immich:/usr/src/app/upload
-      - /mnt/user/appdata/immich-cache:/cache
+      - /mnt/user/appdata/immich/cache:/cache
       - /etc/localtime:/etc/localtime:ro
     networks:
       - external
