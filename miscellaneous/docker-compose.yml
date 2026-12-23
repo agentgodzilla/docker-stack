@@ -35,40 +35,37 @@ services:
     restart: unless-stopped
 
   makemkv:
-    image: binhex/arch-makemkv:latest
-    profiles:
-      - manual
+    image: jlesage/makemkv:latest
     environment:
-      - PUID=99
-      - PGID=100
+      - USER_ID=99
+      - GROUP_ID=100
       - UMASK=000
+      - TZ=America/Chicago
+      - DARK_MODE=1
     volumes:
       - /mnt/user/appdata/miscellaneous/makemkv:/config
       - /mnt/user/media:/media
     networks:
       - external
     ports:
-      - 6080:6080
+      - 6080:5800
     restart: unless-stopped
 
   mkvtoolnix:
     image: jlesage/mkvtoolnix:latest
-    profiles:
-      - manual
     environment:
       - USER_ID=99
       - GROUP_ID=100
       - UMASK=000
-      - DISPLAY_WIDTH=1280
-      - DISPLAY_HEIGHT=768
+      - TZ=America/Chicago
+      - DARK_MODE=1
     volumes:
-      - /mnt/user/media:/storage
+      - /mnt/user/media:/media
       - /mnt/user/appdata/miscellaneous/MKVToolNix:/config
     networks:
       - external
     ports:
       - 7805:5800
-      - 7905:5900
     restart: unless-stopped
 
   speedtest:
