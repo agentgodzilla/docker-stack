@@ -18,7 +18,7 @@ services:
       - DB_ENGINE=postgres
       - POSTGRES_USER=$POSTGRES_USER
       - POSTGRES_PASSWORD=$POSTGRES_PASSWORD
-      - POSTGRES_SERVER=postgres17
+      - POSTGRES_SERVER=postgres
       - POSTGRES_PORT=5432
       - POSTGRES_DB=mealie
       - SMTP_HOST=$SMTP_HOST
@@ -46,26 +46,9 @@ services:
     restart: unless-stopped
     
   postgres:
-    image: postgres:15
-    volumes:
-      - /mnt/user/appdata/mealie/postgres:/var/lib/postgresql/data
-    environment:
-      - POSTGRES_USER=$POSTGRES_USER
-      - POSTGRES_PASSWORD=$POSTGRES_PASSWORD
-      - POSTGRES_DB=mealie
-    networks:
-      - internal
-    healthcheck:
-      test: ["CMD", "pg_isready"]
-      interval: 30s
-      timeout: 20s
-      retries: 3
-    restart: unless-stopped
-
-  postgres17:
     image: postgres:17
     volumes:
-      - /mnt/user/appdata/mealie/postgres17:/var/lib/postgresql/data
+      - /mnt/user/appdata/mealie/postgres:/var/lib/postgresql/data
     environment:
       - POSTGRES_USER=$POSTGRES_USER
       - POSTGRES_PASSWORD=$POSTGRES_PASSWORD
