@@ -6,46 +6,26 @@ networks:
     external: true
 
 services:
-  # vaultwarden:
-  #   image: vaultwarden/server:latest
-  #   environment:
-  #     - DOMAIN=$DOMAIN
-  #     - DATABASE_URL=$DATABASE_URL
-  #     - SIGNUPS_ALLOWED=false
-  #   volumes:
-  #     - /mnt/user/appdata/vaultwarden/vaultwarden:/data
-  #   networks:
-  #     - external
-  #     - internal
-  #     - reverse-proxy_internal
-  #   ports:
-  #     - 4743:80
-  #   depends_on:
-  #     postgres:
-  #       condition: service_healthy
-  #   restart: unless-stopped
-
-  postgres:
-    image: postgres:14
+  vaultwarden:
+    image: vaultwarden/server:latest
     environment:
-      - POSTGRES_USER=$DB_USERNAME
-      - POSTGRES_PASSWORD=$DB_PASSWORD
-      - POSTGRES_DB=vaultwarden
+      - DOMAIN=$DOMAIN
+      - DATABASE_URL=$DATABASE_URL
+      - SIGNUPS_ALLOWED=false
     volumes:
-      - /mnt/user/appdata/vaultwarden/postgresql:/var/lib/postgresql/data
+      - /mnt/user/appdata/vaultwarden/vaultwarden:/data
     networks:
-      - internal
       - external
+      - internal
+      - reverse-proxy_internal
     ports:
-      - 5414:5432
-    healthcheck:
-      test: ["CMD", "pg_isready"]
-      interval: 30s
-      timeout: 20s
-      retries: 3
+      - 4743:80
+    depends_on:
+      postgres:
+        condition: service_healthy
     restart: unless-stopped
 
-  postgres16:
+  postgres:
     image: postgres:16
     environment:
       - POSTGRES_USER=$DB_USERNAME
@@ -55,9 +35,6 @@ services:
       - /mnt/user/appdata/vaultwarden/postgresql16:/var/lib/postgresql/data
     networks:
       - internal
-      - external
-    ports:
-      - 5416:5432
     healthcheck:
       test: ["CMD", "pg_isready"]
       interval: 30s
