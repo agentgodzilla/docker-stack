@@ -18,7 +18,7 @@ services:
       - DB_ENGINE=postgres
       - POSTGRES_USER=$POSTGRES_USER
       - POSTGRES_PASSWORD=$POSTGRES_PASSWORD
-      - POSTGRES_SERVER=postgres
+      - POSTGRES_SERVER=postgres17
       - POSTGRES_PORT=5432
       - POSTGRES_DB=mealie
       - SMTP_HOST=$SMTP_HOST
@@ -55,9 +55,6 @@ services:
       - POSTGRES_DB=mealie
     networks:
       - internal
-      - external
-    ports:
-      - 5415:5432
     healthcheck:
       test: ["CMD", "pg_isready"]
       interval: 30s
@@ -75,9 +72,6 @@ services:
       - POSTGRES_DB=mealie
     networks:
       - internal
-      - external
-    ports:
-      - 5417:5432
     healthcheck:
       test: ["CMD", "pg_isready"]
       interval: 30s
