@@ -56,6 +56,8 @@ services:
     networks:
       - internal
       - external
+    ports:
+      5415:5432
     healthcheck:
       test: ["CMD", "pg_isready"]
       interval: 30s
@@ -74,6 +76,8 @@ services:
     networks:
       - internal
       - external
+    ports:
+      5417:5432
     healthcheck:
       test: ["CMD", "pg_isready"]
       interval: 30s
