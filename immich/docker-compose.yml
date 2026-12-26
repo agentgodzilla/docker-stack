@@ -17,7 +17,7 @@ services:
       - REDIS_HOSTNAME=valkey
       - TZ=America/Chicago
     volumes:
-      - /mnt/user/cloud/immich:/usr/src/app/upload
+      - /mnt/user/cloud/immich:/data
       - /mnt/user/appdata/immich/cache:/cache
       - /etc/localtime:/etc/localtime:ro
     networks:
