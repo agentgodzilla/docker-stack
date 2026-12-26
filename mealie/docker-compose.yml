@@ -77,7 +77,7 @@ services:
       - internal
       - external
     ports:
-      5417:5432
+      - 5417:5432
     healthcheck:
       test: ["CMD", "pg_isready"]
       interval: 30s
