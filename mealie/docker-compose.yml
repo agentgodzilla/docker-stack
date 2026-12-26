@@ -11,16 +11,21 @@ services:
     volumes:
       - /mnt/user/appdata/mealie/mealie:/app/data/
     environment:
+      # General
       - ALLOW_SIGNUP=false
       - PUID=99
       - PGID=100
       - TZ=America/Chicago
+      - BASE_URL=$MEALIE_URL
+      - TOKEN_TIME=1440
+      # Database
       - DB_ENGINE=postgres
       - POSTGRES_USER=$POSTGRES_USER
       - POSTGRES_PASSWORD=$POSTGRES_PASSWORD
       - POSTGRES_SERVER=postgres
       - POSTGRES_PORT=5432
       - POSTGRES_DB=mealie
+      # Email
       - SMTP_HOST=$SMTP_HOST
       - SMTP_PORT=$SMTP_PORT
       - SMTP_FROM_NAME=Mealie
@@ -28,8 +33,8 @@ services:
       - SMTP_FROM_EMAIL=$SMTP_FROM_EMAIL
       - SMTP_USER=$SMTP_USER
       - SMTP_PASSWORD=$SMTP_PASSWORD
+      # Recipe Scraper
       - SCRAPER_FLARESOLVERR_URL=http://flaresolverr:8191
-      - TOKEN_TIME=1440
     networks:
       - external
       - internal
