@@ -26,7 +26,6 @@ services:
       - external
     ports:
       - 8080:8080 # qbit
-      - 8081:8081 # sabnzbd
       - 5010:5010 # mousehole
     sysctls:
         - net.ipv4.conf.all.src_valid_mark=1
@@ -91,17 +90,18 @@ services:
 
   sabnzbd:
     image: lscr.io/linuxserver/sabnzbd:latest
-    network_mode: service:pia
     environment:
       - PUID=99
       - PGID=100
       - UMASK=000
       - TZ=America/Chicago
+    networks:
+      - internal
+      - external
+    ports:
+      - 8081:8081
     volumes:
       - /mnt/user/media/downloads:/downloads
       - /mnt/user/media/downloads/nzb/incomplete:/incomplete-downloads
       - /mnt/user/appdata/downloading/sabnzbd:/config
-    depends_on:
-      pia:
-        condition: service_healthy
     restart: unless-stopped
